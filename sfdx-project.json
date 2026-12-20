@@ -1,8 +1,24 @@
 {
   "packageDirectories": [
     {
-      "path": "force-app",
+      "path": "http-callout-service",
       "default": true
+    },
+    {
+      "path": "email-service",
+      "default": false
+    },
+    {
+      "path": "notification-service",
+      "default": false
+    },
+    {
+      "path": "file-service",
+      "default": false
+    },
+    {
+      "path": "collection-utils",
+      "default": false
     }
   ],
   "name": "salesforce-utils",

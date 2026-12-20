@@ -4,10 +4,21 @@ A centralized entry point for Salesforce Files. Every part of the org that needs
 
 ## Contents
 
-- `force-app/main/default/classes/FileService.cls` — the service itself.
-- `force-app/main/default/classes/FileServiceTest.cls` — its test class, 96% code coverage with 10 test methods and no additional mock or helper classes (see [Testing](#testing) for what the remaining 4% is).
+- `main/default/classes/FileService.cls` — the service itself.
+- `main/default/classes/FileServiceTest.cls` — its test class, 96% code coverage with 14 test methods and no additional mock or helper classes (see [Testing](#testing) for what the remaining 4% is).
 
 No custom metadata, labels, or Setup configuration is needed to use it. The only optional one is the org's public-links setting, if you use `createPublicLink` (see [Public links](#public-links)).
+
+
+## Install
+
+This utility deploys on its own, with nothing else from this repo. From a clone of the repo:
+
+```bash
+sf project deploy start --source-dir file-service --target-org <your-org>
+```
+
+Or, in VS Code, right-click [`manifest/file-service.xml`](../manifest/file-service.xml) and choose **SFDX: Deploy Source in Manifest to Org**.
 
 ## How Salesforce Files fit together
 
@@ -262,7 +273,7 @@ Salesforce Files apply their own access rules even from Apex, so a non-admin can
 
 ## Testing
 
-`FileServiceTest` deploys and runs at **96% code coverage** with 14 test methods, two of them as a standard user. Its only helper is the shared `UtilsTestData`. It passes both in orgs with Experience Cloud and in orgs without it: the tests that set a visibility use `INTERNAL_USERS` only where the org supports it. It creates real files and links against real `Opportunity` records, and covers creating, versioning, linking, updating, unlinking, deleting, the bulk reads, the download URLs, the all-or-nothing rollback, and each platform rule above.
+`FileServiceTest` deploys and runs at **96% code coverage** with 14 test methods, two of them as a standard user. The test class has no helper classes: it creates its own standard users. It passes both in orgs with Experience Cloud and in orgs without it: the tests that set a visibility use `INTERNAL_USERS` only where the org supports it. It creates real files and links against real `Opportunity` records, and covers creating, versioning, linking, updating, unlinking, deleting, the bulk reads, the download URLs, the all-or-nothing rollback, and each platform rule above.
 
 What it doesn't reach, and why:
 

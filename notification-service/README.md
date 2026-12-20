@@ -4,8 +4,19 @@ A centralized entry point for Salesforce custom notifications (the bell icon). E
 
 ## Contents
 
-- `force-app/main/default/classes/NotificationService.cls` — the service itself.
-- `force-app/main/default/classes/NotificationServiceTest.cls` — its test class, 90% code coverage (see [Testing](#testing) for why it can't reach 100%).
+- `main/default/classes/NotificationService.cls` — the service itself.
+- `main/default/classes/NotificationServiceTest.cls` — its test class, 93% code coverage (see [Testing](#testing) for why it can't reach 100%).
+
+
+## Install
+
+This utility deploys on its own, with nothing else from this repo. From a clone of the repo:
+
+```bash
+sf project deploy start --source-dir notification-service --target-org <your-org>
+```
+
+Or, in VS Code, right-click [`manifest/notification-service.xml`](../manifest/notification-service.xml) and choose **SFDX: Deploy Source in Manifest to Org**.
 
 ## Before you can use it: Custom Notification Types
 
@@ -117,4 +128,4 @@ There's also no `remainingNotificationInvocations()`-style helper like `EmailSer
 
 ## Testing
 
-`NotificationServiceTest` deploys and runs at **93% code coverage** with 7 test methods, one of them as a standard user to confirm non-admins can read followers. Its only helper is the shared `UtilsTestData`. The gap is a real platform limitation, not a missing test: `Messaging.CustomNotification.send()` doesn't validate its `notificationTypeId` or simulate a failure in test context — a test was written explicitly to try to force the exception-wrapping branch (via an invalid `notificationTypeId`), and it didn't throw, confirming there's no way to exercise that `catch` block from a test. `Messaging.SendEmailResult`-style test hooks or an `HttpCalloutMock`-style test interface simply don't exist for this API.
+`NotificationServiceTest` deploys and runs at **93% code coverage** with 7 test methods, one of them as a standard user to confirm non-admins can read followers. The test class has no helper classes: it creates its own standard user. The gap is a real platform limitation, not a missing test: `Messaging.CustomNotification.send()` doesn't validate its `notificationTypeId` or simulate a failure in test context — a test was written explicitly to try to force the exception-wrapping branch (via an invalid `notificationTypeId`), and it didn't throw, confirming there's no way to exercise that `catch` block from a test. `Messaging.SendEmailResult`-style test hooks or an `HttpCalloutMock`-style test interface simply don't exist for this API.

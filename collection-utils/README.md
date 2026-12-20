@@ -6,8 +6,19 @@ Everything here is pure logic: no queries, no DML, no setup. It reads fields off
 
 ## Contents
 
-- `force-app/main/default/classes/CollectionUtils.cls` — the helpers themselves.
-- `force-app/main/default/classes/CollectionUtilsTest.cls` — its test class, 100% code coverage with 8 test methods and no DML (see [Testing](#testing)).
+- `main/default/classes/CollectionUtils.cls` — the helpers themselves.
+- `main/default/classes/CollectionUtilsTest.cls` — its test class, 100% code coverage with 8 test methods and no DML (see [Testing](#testing)).
+
+
+## Install
+
+This utility deploys on its own, with nothing else from this repo. From a clone of the repo:
+
+```bash
+sf project deploy start --source-dir collection-utils --target-org <your-org>
+```
+
+Or, in VS Code, right-click [`manifest/collection-utils.xml`](../manifest/collection-utils.xml) and choose **SFDX: Deploy Source in Manifest to Org**.
 
 ## How it works
 

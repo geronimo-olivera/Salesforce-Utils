@@ -4,9 +4,20 @@ A centralized entry point for outbound emails. Every part of the org that needs 
 
 ## Contents
 
-- `force-app/main/default/classes/EmailService.cls` — the service itself.
-- `force-app/main/default/classes/EmailServiceTest.cls` — its test class, 98% code coverage.
-- `force-app/main/default/objects/Email_Service_Setting__mdt/` — custom metadata type holding the default Org-Wide Email Address.
+- `main/default/classes/EmailService.cls` — the service itself.
+- `main/default/classes/EmailServiceTest.cls` — its test class, 98% code coverage.
+- `main/default/objects/Email_Service_Setting__mdt/` — custom metadata type holding the default Org-Wide Email Address.
+
+
+## Install
+
+This utility deploys on its own, with nothing else from this repo. From a clone of the repo:
+
+```bash
+sf project deploy start --source-dir email-service --target-org <your-org>
+```
+
+Or, in VS Code, right-click [`manifest/email-service.xml`](../manifest/email-service.xml) and choose **SFDX: Deploy Source in Manifest to Org**.
 
 ## Custom metadata: `Email_Service_Setting__mdt`
 
@@ -208,4 +219,4 @@ If `Email_Service_Setting__mdt.Default` points to an address that isn't an Org-W
 
 ## Testing
 
-`EmailServiceTest` deploys and runs at **98% code coverage** with 10 test methods, one of them as a standard user. Its only helper is the shared `UtilsTestData`, which creates that user. Salesforce simulates `Messaging.sendEmail` automatically in test context, so no `HttpCalloutMock`-style setup is needed. The only real limitation: the "found" branch of `getOrgWideEmailAddress`/`getDefaultOrgWideEmailAddress` can't be exercised with a real `OrgWideEmailAddress`, since that object doesn't support DML inserts from Apex tests. The test templates are created inside `System.runAs`, because inserting a setup object such as `EmailTemplate` in the same transaction as an Account fails with `MIXED_DML_OPERATION`.
+`EmailServiceTest` deploys and runs at **98% code coverage** with 10 test methods, one of them as a standard user. The test class has no helper classes: it creates that user itself. Salesforce simulates `Messaging.sendEmail` automatically in test context, so no `HttpCalloutMock`-style setup is needed. The only real limitation: the "found" branch of `getOrgWideEmailAddress`/`getDefaultOrgWideEmailAddress` can't be exercised with a real `OrgWideEmailAddress`, since that object doesn't support DML inserts from Apex tests. The test templates are created inside `System.runAs`, because inserting a setup object such as `EmailTemplate` in the same transaction as an Account fails with `MIXED_DML_OPERATION`.

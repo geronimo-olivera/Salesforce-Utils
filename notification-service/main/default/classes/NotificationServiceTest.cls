@@ -76,7 +76,7 @@ private class NotificationServiceTest {
 
     @IsTest
     static void standardUserCanLookUpFollowersAndOwners() {
-        User standardUser = UtilsTestData.createStandardUser();
+        User standardUser = createStandardUser();
         System.runAs(standardUser) {
             Account account = new Account(Name = 'Standard User Notifications');
             insert account;
@@ -85,5 +85,48 @@ private class NotificationServiceTest {
             Assert.isTrue(NotificationService.getRecordFollowerIds(account.Id).contains(standardUser.Id), 'a non-admin can read the followers of a record they can see');
             Assert.areEqual(standardUser.Id, NotificationService.getRecordOwnerId(account.Id), 'and its owner');
         }
+    }
+
+    /** Standard profile names in the languages these tests run in. Profile names are translated per org language. */
+    private static final Set<String> STANDARD_PROFILE_NAMES = new Set<String>{ 'Standard User', 'Usuario estándar' };
+
+    /**
+     * Inserts an active user with the Standard User profile: a Salesforce license, no "Modify All Data",
+     * no "View All Data". Falls back to any profile with that shape if the name is translated differently.
+     * Kept in this class so the utility deploys on its own.
+     * @return the inserted user, ready for System.runAs.
+     */
+    private static User createStandardUser() {
+        List<Profile> profiles = [
+            SELECT Id, Name
+            FROM Profile
+            WHERE UserLicense.Name = 'Salesforce'
+            AND PermissionsModifyAllData = false
+            AND PermissionsViewAllData = false
+            AND PermissionsCustomizeApplication = false
+            ORDER BY Name
+        ];
+        Profile chosen;
+        for (Profile candidate : profiles) {
+            if (STANDARD_PROFILE_NAMES.contains(candidate.Name)) { chosen = candidate; break; }
+        }
+        if (chosen == null && !profiles.isEmpty()) { chosen = profiles[0]; }
+        Assert.isNotNull(chosen, 'the org needs a non-admin Salesforce profile to run these tests');
+
+        String unique = String.valueOf(Crypto.getRandomInteger()).replace('-', '');
+        User user = new User(
+            ProfileId = chosen.Id,
+            FirstName = 'Standard',
+            LastName = 'Tester',
+            Alias = 'stdtst',
+            Email = 'standard.tester@example.com',
+            Username = 'standard.tester.' + unique + '@example.com',
+            TimeZoneSidKey = 'America/Montevideo',
+            LocaleSidKey = 'en_US',
+            EmailEncodingKey = 'UTF-8',
+            LanguageLocaleKey = 'en_US'
+        );
+        insert user;
+        return user;
     }
 }
