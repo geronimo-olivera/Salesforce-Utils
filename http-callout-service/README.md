@@ -4,8 +4,19 @@ A centralized entry point for outbound HTTP callouts. Every integration builds a
 
 ## Contents
 
-- `force-app/main/default/classes/HttpCalloutService.cls` — the service itself.
-- `force-app/main/default/classes/HttpCalloutServiceTest.cls` — its test class, 100% code coverage.
+- `main/default/classes/HttpCalloutService.cls` — the service itself.
+- `main/default/classes/HttpCalloutServiceTest.cls` — its test class, 100% code coverage.
+
+
+## Install
+
+This utility deploys on its own, with nothing else from this repo. From a clone of the repo:
+
+```bash
+sf project deploy start --source-dir http-callout-service --target-org <your-org>
+```
+
+Or, in VS Code, right-click [`manifest/http-callout-service.xml`](../manifest/http-callout-service.xml) and choose **SFDX: Deploy Source in Manifest to Org**.
 
 ## Quick reference
 
